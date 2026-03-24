@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stahlhart Recruiting | High-Performance Fachkräftegewinnung</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN TOKENS --- */
+        :root {
+            --black: #000000;
+            --anthracite: #121212;
+            --card-bg: #1A1A1A;
+            --neon-blue: #00A8FF;
+            --neon-cyan: #44EFFF;
+            --text-light: #F0F0F0;
+            --text-dim: #A0A0A0;
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            --glow-blue: 0 0 15px rgba(0, 168, 255, 0.6);
+            --glow-cyan: 0 0 20px rgba(68, 239, 255, 0.4);
+            --section-spacing: 120px;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--black);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hintergrund-Tech-Lines */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 168, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 168, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .section-title span {
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 168, 255, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 168, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #FFF;
+            text-decoration: none;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--neon-blue);
+            text-shadow: var(--glow-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-cyan);
+        }
+
+        .nav-cta {
+            background: transparent;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 0.7rem 1.4rem;
+            font-weight: 700;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+            box-shadow: var(--glow-blue);
+        }
+
+        .nav-cta:hover {
+            background: var(--neon-blue);
+            color: var(--black);
+            box-shadow: 0 0 25px var(--neon-blue);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 0 80px 0;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .hero-content {
+            animation: fadeInSlide 1s ease-out;
+        }
+
+        .hero-headline {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        .hero-headline span {
+            display: block;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subline {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border-radius: 4px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        .btn-neon {
+            background-color: var(--neon-blue);
+            color: var(--black);
+            box-shadow: 0 0 30px rgba(0, 168, 255, 0.4);
+        }
+
+        .btn-neon:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px var(--neon-blue);
+        }
+
+        .btn-transparent {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-light);
+        }
+
+        .btn-transparent:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            background: rgba(68, 239, 255, 0.05);
+        }
+
+        .trust-grid {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trust-val {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #FFF;
+            margin-bottom: 0.2rem;
+        }
+
+        .trust-label {
+            font-size: 0.75rem;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glow-shape-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape-layer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+            filter: blur(40px);
+            animation: morphing 10s infinite alternate ease-in-out;
+        }
+
+        .layer-1 { width: 300px; height: 300px; background: rgba(0, 168, 255, 0.3); z-index: 1; }
+        .layer-2 { width: 250px; height: 250px; background: rgba(68, 239, 255, 0.4); z-index: 2; animation-duration: 7s; }
+
+        .tech-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            border: 2px solid var(--neon-cyan);
+            border-radius: 15px;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 30px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+            animation: rotate 20s linear infinite;
+        }
+
+        .tech-core svg {
+            width: 80px;
+            height: 80px;
+            color: var(--neon-cyan);
+            filter: drop-shadow(0 0 10px var(--neon-cyan));
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            padding: var(--section-spacing) 0;
+            background: linear-gradient(180deg, var(--black) 0%, var(--anthracite) 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(0, 168, 255, 0.05));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(0, 168, 255, 0.1);
+        }
+
+        .service-card:hover::before { opacity: 1; }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 168, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: var(--neon-blue);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* --- PROCESS SECTION --- */
+        .process {
+            padding: var(--section-spacing) 0;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .process-item {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .process-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(0, 168, 255, 0.3);
+            margin-bottom: 1rem;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .process-item:hover .process-number {
+            color: var(--neon-blue);
+            -webkit-text-stroke: 1px var(--neon-blue);
+            text-shadow: var(--glow-blue);
+        }
+
+        .process-item h3 {
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact {
+            padding: var(--section-spacing) 0;
+            background-color: var(--anthracite);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--black);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 4px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px rgba(0, 168, 255, 0.2);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--neon-blue);
+            border: none;
+            color: var(--black);
+            padding: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 0 20px var(--neon-blue);
+            transform: scale(1.02);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            display: block;
+            text-decoration: none;
+            color: #FFF;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover { color: var(--neon-cyan); }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%; transform: translate(-50%, -50%) scale(1); }
+            100% { border-radius: 60% 40% 40% 60% / 60% 60% 40% 40%; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .hero-container, .contact-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content, .hero-actions, .trust-grid, .contact-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-visual { display: none; }
+            .nav-menu { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">STAHLHART<span> RECRUITING</span></a>
+            
+            <div class="nav-menu">
+                <a href="#recruiting">Recruiting</a>
+                <a href="#loesungen">Lösungen</a>
+                <a href="#prozess">Prozess</a>
+                <a href="#kontakt">Kontakt</a>
+            </div>
+
+            <a href="#kontakt" class="nav-cta">Jetzt Fachkräfte gewinnen</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-container">
+            
+            <div class="hero-content">
+                <h1 class="hero-headline">
+                    Fachkräfte für Industrie & Handwerk.
+                    <span>Schnell. Planbar. Garantiert.</span>
+                </h1>
+                
+                <p class="hero-subline">
+                    Mit datengetriebenen Recruiting-Systemen und direkter Ansprache bringen wir qualifizierte Mitarbeiter in Ihr Unternehmen — zuverlässig und messbar.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#kontakt" class="btn btn-neon">Projekt starten</a>
+                    <a href="#prozess" class="btn btn-transparent">Strategie ansehen</a>
+                </div>
+
+                <div class="trust-grid">
+                    <div class="trust-item">
+                        <span class="trust-val">300+</span>
+                        <span class="trust-label">Firmenkunden</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-val">15+ J.</span>
+                        <span class="trust-label">Erfahrung</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-val">CORE</span>
+                        <span class="trust-label">TECH-Recruiting</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="glow-shape-container">
+                    <div class="shape-layer layer-1"></div>
+                    <div class="shape-layer layer-2"></div>
+                    <div class="tech-core">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="recruiting" class="services">
+        <div class="container">
+            <h2 class="section-title">Unsere <span>Tech-Lösungen</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </div>
+                    <h3>Direktansprache</h3>
+                    <p>Wir identifizieren und kontaktieren Top-Talente direkt in ihrer gewohnten digitalen Umgebung – diskret und effektiv.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </div>
+                    <h3>Employer Branding</h3>
+                    <p>Wir machen Ihre Firma zur digitalen Arbeitgeber-Marke, der niemand widerstehen kann – auch ohne aktive Suche.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    </div>
+                    <h3>Digitale Kampagnen</h3>
+                    <p>Algorithmisch optimierte Recruiting-Ads auf allen relevanten Plattformen sorgen für einen konstanten Bewerberstrom.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="prozess" class="process">
+        <div class="container">
+            <h2 class="section-title">Der <span>Stahlhart-Prozess</span></h2>
+            <div class="process-grid">
+                <div class="process-item">
+                    <span class="process-number">01</span>
+                    <h3>Analyse</h3>
+                    <p>Wir identifizieren Ihre exakte Zielgruppe und die USPs Ihrer Vakanz.</p>
+                </div>
+                <div class="process-item">
+                    <span class="process-number">02</span>
+                    <h3>Deploy</h3>
+                    <p>Start der digitalen Kampagnen und der direkten Identifikation.</p>
+                </div>
+                <div class="process-item">
+                    <span class="process-number">03</span>
+                    <h3>Filter</h3>
+                    <p>Wir qualifizieren Bewerber vor, sodass Sie nur mit Top-Talenten sprechen.</p>
+                </div>
+                <div class="process-item">
+                    <span class="process-number">04</span>
+                    <h3>Hire</h3>
+                    <p>Sie besetzen Ihre Stelle mit Garantie. Planbar und rechtssicher.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="kontakt" class="contact">
+        <div class="container contact-container">
+            <div class="contact-content">
+                <h2 class="section-title" style="text-align: left;">Projekt <span>starten</span></h2>
+                <p style="margin-bottom: 2rem; color: var(--text-dim);">
+                    Bereit, den Fachkräftemangel hinter sich zu lassen? Kontaktieren Sie uns für ein unverbindliches Strategiegespräch.
+                </p>
+                <div style="text-align: left; width: 100%;">
+                    <p><strong>Telefon:</strong> +49 251 98209250</p>
+                    <p><strong>E-Mail:</strong> info@stahlhart-recruiting.de</p>
+                    <p><strong>Standort:</strong> Münster, NRW</p>
+                </div>
+            </div>
+            
+            <form class="contact-form">
+                <div class="form-group">
+                    <label>Unternehmen</label>
+                    <input type="text" placeholder="Firma GmbH">
+                </div>
+                <div class="form-group">
+                    <label>E-Mail</label>
+                    <input type="email" placeholder="beispiel@firma.de">
+                </div>
+                <div class="form-group">
+                    <label>Gesuchte Fachkräfte</label>
+                    <textarea rows="4" placeholder="z.B. Industriemechaniker, Schweißer..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Strategiegespräch buchen</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo logo">STAHLHART<span> RECRUITING</span></a>
+            <ul class="footer-links">
+                <li><a href="#recruiting">Leistungen</a></li>
+                <li><a href="#prozess">Prozess</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+                <li><a href="#">Impressum</a></li>
+                <li><a href="#">Datenschutz</a></li>
+            </ul>
+            <p class="copyright">© 2024 Stahlhart Recruiting GmbH. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
